@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LockMyText - Secure Encryption</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="theme-toggle-container">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>LockMyText</h1>
+            <p>Secure Encryption & Digital Signatures</p>
+        </header>
+
+        <main class="glass-panel">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option value="symmetric">Symmetric (AES, DES, RC4)</option>
+                        <option value="asymmetric">Asymmetric (RSA, DSA, DH)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="io-section">
+                <div class="input-group">
+                    <label for="plaintext">Input Text / Payload</label>
+                    <textarea id="plaintext" placeholder="Enter text to encrypt or sign..."></textarea>
+                </div>
+
+                <div class="key-section" id="key-section">
+                    <div class="key-header">
+                        <label>Key Management</label>
+                        <button id="gen-key-btn" class="secondary-btn">Generate Key</button>
+                    </div>
+                    <div id="symmetric-key-inputs">
+                        <input type="text" id="sym-key" placeholder="Enter Secret Key">
+                        <input type="text" id="sym-iv" placeholder="IV (Auto-generated if empty)" disabled>
+                    </div>
+                    <div id="asymmetric-key-inputs" style="display: none;">
+                        <textarea id="pub-key" placeholder="Public Key" readonly></textarea>
+                        <textarea id="priv-key" placeholder="Private Key" readonly></textarea>
+                    </div>
+                    <div id="dh-inputs" style="display: none;">
+                        <p class="info-text">Diffie-Hellman Key Exchange Simulation</p>
+                        <div class="dh-group">
+                            <label>Prime (p)</label>
+                            <textarea id="dh-p" readonly></textarea>
+                        </div>
+                        <div class="dh-group">
+                            <label>Generator (g)</label>
+                            <input type="text" id="dh-g" readonly>
+                        </div>
+                        <div class="dh-group">
+                            <label>Private Key (a)</label>
+                            <input type="text" id="dh-priv" placeholder="Enter random integer">
+                        </div>
+                        <div class="dh-group">
+                            <label>Public Key (A)</label>
+                            <input type="text" id="dh-pub" readonly placeholder="Calculated A = g^a mod p">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="action-btn-1" class="primary-btn">Encrypt</button>
+                    <button id="action-btn-2" class="primary-btn">Decrypt</button>
+                </div>
+
+                <div class="output-group">
+                    <label for="output">Output Result</label>
+                    <textarea id="output" readonly placeholder="Result will appear here..."></textarea>
+                </div>
+            </div>
+        </main>
+
+        <footer class="contact-section glass-panel">
+            <h3>Team Members</h3>
+            <div class="team-grid">
+                <div class="team-member">Suhas</div>
+                <div class="team-member">Apoorva</div>
+                <div class="team-member">Athiya</div>
+                <div class="team-member">Harshitha</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
